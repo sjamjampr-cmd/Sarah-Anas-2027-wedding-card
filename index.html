@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarah &amp; Anas</title>
+<meta property="og:title" content="Sarah &amp; Anas">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;overflow-x:hidden;background:radial-gradient(circle at 50% 35%,#f8ece6,#d9c3b8 85%);font-family:'Aref Ruqaa',serif;color:#7a5c45}
+.card{position:relative;width:min(94vw,460px,calc((100svh - 32px)*.7));aspect-ratio:600/855;perspective:1600px;container-type:inline-size}
+.inside,.door{position:absolute;top:0;bottom:0;background:#fbf7f0}
+.inside{left:0;right:0;box-shadow:0 20px 50px #5a3a2a55}
+svg.art{position:absolute;inset:0;width:100%;height:100%}
+.text{position:absolute;left:15%;right:15%;top:14%;height:60%;display:flex;flex-direction:column;align-items:center;justify-content:space-around;text-align:center}
+.text>*{opacity:0;transform:translateY(8px);transition:opacity 1.2s,transform 1.2s}
+.open .text>*{opacity:1;transform:none}
+.open .text>:nth-child(1){transition-delay:1s}.open .text>:nth-child(2){transition-delay:1.7s}.open .text>:nth-child(3){transition-delay:2.4s}.open .text>:nth-child(4){transition-delay:3.1s}
+.bism{font-size:6.2cqw;font-weight:700;color:#a77b16}
+.lead{font-size:5.2cqw;line-height:2}
+h1{font-size:13cqw;line-height:1.7;background:linear-gradient(120deg,#8a6415,#d8b866 45%,#8a6415);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 8px}
+.info{display:flex;align-items:center;font-size:4.4cqw;line-height:1.9;width:100%}
+.info p{flex:1;padding:0 2cqw}.info p+p{border-right:1px solid #c9a352}
+.door{width:50%;z-index:2;transition:transform 2s cubic-bezier(.6,0,.25,1),visibility 0s 2s;backface-visibility:hidden}
+.left{left:0;transform-origin:left;box-shadow:inset -8px 0 14px -10px #0006}
+.right{right:0;transform-origin:right;box-shadow:inset 8px 0 14px -10px #0006}
+.open .left{transform:rotateY(-115deg);visibility:hidden}.open .right{transform:rotateY(115deg);visibility:hidden}
+.seal{position:absolute;z-index:3;left:50%;top:45%;translate:-50% -50%;width:36cqw;height:36cqw;border:0;cursor:pointer;border-radius:47% 53% 50% 50%/52% 48% 53% 47%;color:#fff8e4;font:7.4cqw/1.15 'Pinyon Script',cursive;background:radial-gradient(circle at 35% 30%,#f0d68c,#bb913b 55%,#80601f);box-shadow:0 6px 14px #5a2a3555,inset 0 0 0 5px #c9a352,inset 0 0 8px 12px #80601f88;text-shadow:0 1px 2px #0008;transition:transform .9s,opacity .9s,visibility 0s .9s;animation:pulse 2.6s infinite}
+.open .seal{transform:scale(1.35) rotate(12deg);opacity:0;visibility:hidden}
+@keyframes pulse{50%{scale:1.06}}
+.hint{position:absolute;z-index:3;width:100%;top:58%;text-align:center;font-size:5cqw;transition:opacity .4s}
+.open .hint{opacity:0}
+#music{width:220px;text-align:center;visibility:hidden}#music.show{visibility:visible}
+#music p{font-size:17px;margin-bottom:4px}#player{width:220px;height:200px;border:2px solid #b8913e}
+#mute{position:fixed;bottom:14px;left:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid #c9a352;background:#fffaf6;color:#80601f;font-size:20px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="inside">
+    <svg class="art" id="bg" viewBox="0 0 600 855" aria-hidden="true"></svg>
+    <div class="text" dir="rtl" id="inside" aria-hidden="true">
+      <p class="bism">بسم الله الرحمن الرحيم</p>
+      <p class="lead">أتشرف بدعوتكم يا أهلي الغاليين<br>الى حضور زفافي</p>
+      <h1>ساره و أنس</h1>
+      <div class="info"><p>السبت الثاني<br>من يناير 2027</p><p>الموقع<br>بيتنا الدافء</p></div>
+    </div>
+  </div>
+  <div class="door left"><svg class="art" viewBox="0 0 300 855" aria-hidden="true"><use href="#scene"/></svg></div>
+  <div class="door right"><svg class="art" viewBox="300 0 300 855" aria-hidden="true"><use href="#scene"/></svg></div>
+  <button class="seal" id="seal" aria-label="Open the invitation">Sarah<br>&amp; Anas</button>
+  <p class="hint" dir="rtl">اضغطوا على الختم</p>
+</main>
+<script>
+// Embroidery-style artwork
+(()=>{
+const g=(x,y,inner,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${inner}</g>`;
+const leafP='<path d="M0 0Q12-13 32 0Q12 13 0 0Z" fill="url(#gold)"/><path d="M2 0H27" stroke="#fff4d8" stroke-width="1"/>';
+const pearl=(x,y,r=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#pearl)"/>`;
+const rose=(x,y,R,f)=>{let h=`<circle r="${R}" fill="url(#${f})"/>`;
+ for(let i=0;i<14;i++){const r=R*(1-i*.062);h+=`<path transform="rotate(${i*137})" d="M${-r*.8} 0A${r*.8} ${r*.8} 0 0 0 ${r*.8} 0Q0 ${r*.5} ${-r*.8} 0" fill="url(#${f})" stroke="#c99f8b" stroke-width=".7"/>`}
+ return g(x,y,h)};
+let h='';
+// gold sprigs along top, side and bottom
+const sprig=(x,y,a)=>g(x,y,g(0,0,leafP,a-40)+g(0,0,leafP,a+40,.85))+pearl(x+9,y+7,2.5);
+for(let x=110;x<270;x+=32)h+=sprig(x,34+Math.sin(x/30)*6,0);
+for(let y=130;y<740;y+=40)h+=sprig(32+Math.sin(y/45)*8,y,90);
+for(let x=60;x<280;x+=36)h+=sprig(x,830,0);
+h+='<path d="M95 34Q190 20 280 36M32 120Q50 300 30 450T38 750" fill="none" stroke="#c9a352" stroke-width="1.5"/>';
+// ribbons and satin bow
+h+='<path d="M72 80C30 170 100 240 58 330S88 450 48 540M80 82C100 180 40 250 82 350S50 440 70 480" fill="none" stroke="url(#satin)" stroke-width="7" stroke-linecap="round"/>';
+h+=g(76,74,'<path d="M0 0C-20-45-70-40-62-8S-25 14 0 0C20-45 70-40 62-8S25 14 0 0ZM0 0L-36 52L-20 46L-12 58ZM0 0L36 52L20 46L12 58Z" fill="url(#satin)" stroke="#d5aa98"/>',-8)
+ +[0,1,2,3,4,5,6].map(i=>pearl(76+Math.cos(i)*9,74+Math.sin(i)*9,4)).join('')+pearl(76,74,6);
+// roses and hydrangea
+[[50,748,0],[150,815,200],[70,800,40],[250,825,0]].forEach(([x,y,a])=>h+=g(x,y,leafP,a-70,1.7)+g(x,y,leafP,a+150,1.7));
+for(let i=0;i<22;i++){const a=i*2.4,d=8*Math.sqrt(i);h+=g(122+Math.cos(a)*d,770+Math.sin(a)*d,[0,90,180,270].map(t=>`<ellipse transform="rotate(${t})" cx="6" rx="6" ry="4.5" fill="#f6ead9" stroke="#d9bfa5" stroke-width=".5"/>`).join('')+pearl(0,0,2))}
+h+=rose(58,778,38,'blush')+rose(42,718,19,'ivory')+rose(190,818,30,'ivory')+rose(270,806,35,'blush');
+// dove facing the centre
+h+=g(232,722,'<path d="M-5 0C-20-35-55-62-82-66C-70-52-78-50-60-40C-74-36-62-28-48-24C-58-16-40-10-20 0Z" fill="url(#ivory)" stroke="#cfae93"/><path d="M-70 26C-45 22-30-4 0 2C14 4 18-8 24-20C30-32 50-30 52-18L64-14L51-9C48 16 34 36 4 38C-18 40-34 30-70 26Z" fill="url(#ivory)" stroke="#cfae93"/><path d="M-40 16Q-10 30 22 14M-55 24Q-30 30-8 26" fill="none" stroke="#cfae93"/><circle cx="40" cy="-19" r="2.3" fill="#5b4334"/>');
+// scattered pearls
+for(let i=0;i<26;i++)h+=pearl(52+(i*47)%34,110+(i*83)%580,1.8+i%3);
+const rings=g(505,725,'<path d="M-52-20Q0-8 52-20Q40 8 54 34Q0 24-54 34Q-40 8-52-20Z" fill="url(#ivory)" stroke="#c9a352" stroke-width="2"/><g fill="none" stroke="url(#gold)" stroke-width="5"><ellipse cx="-12" cy="4" rx="21" ry="12"/><ellipse cx="15" cy="7" rx="21" ry="12"/></g><circle cx="-12" cy="-9" r="5" fill="url(#pearl)" stroke="#c9a352"/>');
+const grad=(id,a,b,c)=>`<radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+document.getElementById('bg').innerHTML=`<defs>${grad('gold','#fbeab5','#cfa95a','#96732c')}${grad('pearl','#fff','#eee0cc','#b49b7c')}${grad('blush','#fdeee9','#efc3b8','#d69a8e')}${grad('ivory','#fff','#f8ecdd','#e3ccb0')}${grad('satin','#fff1ec','#efcfc3','#d4a797')}</defs><g id="scene">${h}<g transform="matrix(-1 0 0 1 600 0)">${h}</g>${rings}</g>`;
+})();
+</script>
+<div id="music"><p dir="rtl">إذا لم تبدأ الموسيقى اضغطوا ▶</p><div id="player"></div><a href="https://www.youtube.com/watch?v=b9v96HD_3_U" target="_blank" rel="noopener" style="color:inherit">افتحوا الأغنية في يوتيوب</a></div>
+<button id="mute" hidden aria-label="Mute music">♪</button>
+<script>
+const $=id=>document.getElementById(id);
+// Official YouTube video: Perfect, violin cover by Andre Soueid
+let player, ready=false, wanted=false, muted=false;
+window.onYouTubeIframeAPIReady=()=>{
+  player=new YT.Player('player',{width:220,height:200,videoId:'b9v96HD_3_U',
+    playerVars:{playsinline:1,rel:0,loop:1,playlist:'b9v96HD_3_U'},
+    events:{onReady:()=>{ready=true; if(wanted&&!local)player.playVideo();}}});
+};
+// 1st choice: your own file (music.mp3 or music.m4a). 2nd choice: YouTube.
+const song=new Audio(); song.loop=true; song.preload='auto';
+song.onerror=()=>{ if(song.src.endsWith('mp3')) song.src='music.m4a'; };
+song.src='music.mp3';
+let local=false;
+function useYouTube(){
+  local=false; $('music').classList.add('show');
+  if(ready)player.playVideo();
+  setTimeout(()=>{ if(!ready||player.getPlayerState()!==1) $('music').scrollIntoView({behavior:'smooth',block:'end'}); },4500);
+}
+$('seal').onclick=()=>{
+  $('card').classList.add('open');
+  $('inside').removeAttribute('aria-hidden');
+  $('mute').hidden=false;
+  wanted=true;
+  if(song.error) return useYouTube();
+  local=true; song.play().catch(useYouTube);
+};
+$('mute').onclick=()=>{
+  muted=!muted; song.muted=muted;
+  if(ready) muted?player.mute():player.unMute();
+  $('mute').textContent=muted?'✕':'♪';
+};
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+
+</body>
+</html>
